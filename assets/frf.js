@@ -21,6 +21,8 @@
   // primary receptance with an absorber (dimensionless)
   var Z1 = 0.01;
   function mag(O, mu) {
+    // no absorber: plain single-DOF receptance (the general formula is 0/0 at resonance when mu = 0)
+    if (mu === 0) return -20 * Math.log10(cabs([1 - O*O, 2*Z1*O]));
     var f = 1 / (1 + mu);
     var z2 = Math.sqrt(3 * mu / (8 * Math.pow(1 + mu, 3)));
     var P = [1 - O*O, 2*Z1*O];
