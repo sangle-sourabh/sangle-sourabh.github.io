@@ -123,7 +123,7 @@
     function sx(v) { return L + v / FM * (760 - L - R); }
     function sy(v) { return T + (YMAX - Math.max(YMIN, Math.min(YMAX, v))) / (YMAX - YMIN) * (280 - T - B); }
     [-50, 0, 50].forEach(function (v) { svg.appendChild(el('line', { x1: L, x2: 748, y1: sy(v), y2: sy(v), 'class': v === -50 ? 'axis' : 'grid' })); svg.appendChild(el('text', { x: L - 6, y: sy(v) + 4, 'text-anchor': 'end' }, v)); });
-    [0, 200, 400, 600, 800].forEach(function (v) { svg.appendChild(el('text', { x: sx(v), y: 258, 'text-anchor': 'middle' }, v)); });
+    [0, 200, 400, 600, 800].forEach(function (v) { svg.appendChild(el('text', { x: sx(v), y: 258, 'text-anchor': v === 800 ? 'end' : 'middle' }, v)); });
     svg.appendChild(el('text', { x: 400, y: 276, 'text-anchor': 'middle' }, 'Frequency (Hz)'));
     var pb = el('path', { 'class': 'ghost' }), pa = el('path', { 'class': 'live' }); svg.appendChild(pb); svg.appendChild(pa);
     var ctl = document.createElement('div'); ctl.className = 'controls';
